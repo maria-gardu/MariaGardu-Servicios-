@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es" style="background:#0E0C10;color:#F5F0EE;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>María Gardu — Asesoría artística · Consultoría musical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300;1,9..144,500&family=Inter:wght@300;400;500&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0E0C10;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0E0C10 !important;
+  color: #F5F0EE !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Aseguramos que TODO el contenido hereda el color oscuro */
+* { color: inherit; }
+
+a { text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+.wrap {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ===== TIPOGRAFÍA ===== */
+h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(52px, 14vw, 80px);
+  line-height: .94;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #F5F0EE;
+}
+h1 em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: #F5F0EE;
+}
+h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(26px, 7vw, 40px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #F5F0EE;
+  margin-bottom: 18px;
+}
+h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #F5F0EE;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+/* texto oscuro sobre claro = legible; aquí texto claro sobre oscuro */
+p {
+  color: #C4BBC8;
+  font-size: 15px;
+  line-height: 1.72;
+  margin-bottom: 14px;
+}
+p:last-child { margin-bottom: 0; }
+
+/* ===== PROGRESS ===== */
+.progress {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 2px; background: #2A2234; z-index: 100;
+}
+.progress-fill {
+  height: 100%; width: 0%;
+  background-color: #C05040;
+  transition: width .07s linear;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  position: fixed; top: 2px; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 22px; z-index: 90;
+  opacity: 0; transform: translateY(-6px);
+  transition: opacity .3s, transform .3s;
+  pointer-events: none;
+  background-color: rgba(14,12,16,.96);
+  border-bottom: 1px solid #2A2234;
+}
+.topbar.show { opacity: 1; transform: none; }
+.topbar-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 14px; font-style: italic; font-weight: 300;
+  color: #F5F0EE;
+}
+.topbar-sec {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: .14em; color: #8A7A94;
+  text-transform: uppercase;
+}
+
+/* ===== REVEAL ===== */
+.reveal { transition: opacity .75s ease, transform .75s ease; }
+.js-ready .reveal { opacity: 0; transform: translateY(16px); }
+.js-ready .reveal.in { opacity: 1; transform: none; }
+
+/* ===== SECCIONES ===== */
+section { padding: 88px 0 0; }
+section:last-of-type { padding-bottom: 72px; }
+
+.eyebrow {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: .2em;
+  color: #8A7A94; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 64px 0 52px; position: relative;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(500px 420px at 100% 0%, rgba(192,80,64,.2), transparent 65%);
+}
+.hero-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: .22em;
+  color: #8A7A94; text-transform: uppercase; margin-bottom: 28px;
+}
+.hero-sub {
+  margin-top: 24px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic; font-weight: 300;
+  font-size: clamp(17px, 4.5vw, 20px);
+  line-height: 1.5; color: #C4BBC8; max-width: 360px;
+}
+.hero-meta {
+  margin-top: 30px; display: flex; align-items: center; gap: 16px;
+}
+.hero-loc {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: .2em;
+  color: #8A7A94; text-transform: uppercase; white-space: nowrap;
+}
+.hero-line { flex: 1; height: 1px; background-color: #2A2234; }
+
+/* WAVE */
+.wave {
+  display: flex; align-items: flex-end; gap: 3px;
+  height: 34px; margin-top: 40px;
+}
+.wave-bar {
+  flex: 1; max-width: 4px; border-radius: 2px;
+  background-color: #C05040; opacity: .65;
+  transform-origin: bottom; transform: scaleY(.3);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scaleY(.22); }
+  50%       { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar { animation: none; transform: scaleY(.5); }
+}
+.scrollhint {
+  margin-top: 32px; display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Space Mono', monospace; font-size: 10px;
+  letter-spacing: .15em; color: #8A7A94;
+}
+.scrollhint svg { animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(5px);} }
+@media (prefers-reduced-motion: reduce) { .scrollhint svg { animation: none; } }
+
+/* ===== STATS ===== */
+.stats { margin-top: 28px; }
+.stat-row {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 16px 0; border-bottom: 1px solid #2A2234;
+}
+.stat-row:first-child { border-top: 1px solid #2A2234; }
+.stat-n {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 34px; font-weight: 700;
+  color: #C05040; line-height: 1;
+  flex: none; min-width: 68px; letter-spacing: -0.02em;
+}
+.stat-l { font-size: 13px; color: #C4BBC8; line-height: 1.5; }
+
+/* ===== VALUE ===== */
+.v-intro { margin-bottom: 32px; }
+.v-intro .pull {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic; font-weight: 300;
+  font-size: clamp(18px, 4.5vw, 22px);
+  line-height: 1.5; color: #F5F0EE; margin-bottom: 14px;
+}
+.v-intro .sub { font-size: 13.5px; }
+
+.vlist { margin-top: 4px; }
+.vitem { padding: 22px 0; border-bottom: 1px solid #2A2234; }
+.vitem:first-child { border-top: 1px solid #2A2234; }
+.vitem-num {
+  font-family: 'Space Mono', monospace; font-size: 10px;
+  letter-spacing: .14em; color: #C05040; margin-bottom: 8px;
+}
+.vitem h3 { font-size: 17px; margin-bottom: 6px; }
+.vitem p  { font-size: 13.5px; margin: 0; }
+
+/* ===== PULL QUOTE ===== */
+.pull-quote { padding: 34px 0; border-top: 1px solid #2A2234; border-bottom: 1px solid #2A2234; }
+.pull-quote .pq-text {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic; font-weight: 300;
+  font-size: clamp(18px, 5vw, 24px);
+  line-height: 1.45; color: #F5F0EE; margin-bottom: 14px;
+}
+.pull-quote .pq-sub { font-size: 13.5px; }
+
+/* ===== ACORDEÓN ===== */
+.accordion { margin-top: 4px; }
+.acc-item { border-bottom: 1px solid #2A2234; }
+.acc-item:first-child { border-top: 1px solid #2A2234; }
+.acc-btn {
+  width: 100%; background: none; border: none;
+  color: #F5F0EE; font-family: inherit;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 18px 0; cursor: pointer; text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.acc-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 16px; font-weight: 400; color: #F5F0EE; line-height: 1.3;
+}
+.acc-plus {
+  flex: none; width: 20px; height: 20px;
+  color: #C05040; transition: transform .32s ease;
+  stroke: #C05040;
+}
+.acc-item[data-open="true"] .acc-plus { transform: rotate(135deg); }
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .36s cubic-bezier(.2,.7,.2,1); }
+.acc-item[data-open="true"] .acc-panel { grid-template-rows: 1fr; }
+.acc-panel-inner { overflow: hidden; }
+.acc-panel ul { list-style: none; padding: 0 0 18px 0; }
+.acc-panel li {
+  font-size: 13.5px; color: #C4BBC8; line-height: 1.65;
+  padding: 5px 0 5px 14px;
+  border-left: 2px solid #C05040; margin-bottom: 8px;
+}
+
+/* ===== PROCESO ===== */
+.process { margin-top: 4px; }
+.pstep {
+  display: grid; grid-template-columns: 38px 1fr;
+  gap: 14px; padding: 20px 0; border-bottom: 1px solid #2A2234;
+}
+.pstep:first-child { border-top: 1px solid #2A2234; }
+.pstep-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: .1em; color: #C05040; padding-top: 3px;
+}
+.pstep-body .t {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 17px; font-weight: 400; color: #F5F0EE; margin-bottom: 5px;
+}
+.pstep-body p { font-size: 13.5px; margin: 0; }
+
+/* ===== TARIFA ===== */
+.tarifa-body { margin-top: 8px; }
+.tarifa-body p { font-size: 15px; }
+
+/* ===== CONTACTO ===== */
+.clist { margin-top: 10px; list-style: none; }
+.clist li { border-bottom: 1px solid #2A2234; }
+.clist li:first-child { border-top: 1px solid #2A2234; }
+.crow { display: flex; align-items: center; gap: 14px; padding: 15px 0; }
+a.crow:hover .cval { color: #C05040; }
+.cic { flex: none; color: #C05040; }
+.cic svg { stroke: #C05040; }
+.clabel {
+  display: block; font-family: 'Space Mono', monospace;
+  font-size: 9.5px; letter-spacing: .16em; color: #8A7A94; text-transform: uppercase;
+}
+.cval { display: block; font-size: 14px; color: #F5F0EE; margin-top: 2px; }
+
+/* ===== FOOTER ===== */
+footer { padding: 52px 0 44px; border-top: 1px solid #2A2234; margin-top: 40px; }
+footer .fname {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic; font-size: 28px; font-weight: 300;
+  color: #F5F0EE; letter-spacing: -0.01em;
+}
+footer .ftag {
+  font-family: 'Space Mono', monospace; font-size: 9.5px;
+  letter-spacing: .18em; color: #8A7A94; margin-top: 8px; text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-fill" id="pf"></div></div>
+<div class="topbar" id="topbar">
+  <span class="topbar-name">María Gardu</span>
+  <span class="topbar-sec" id="tsec">Inicio</span>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="s-hero" data-label="Inicio">
+<div class="wrap">
+  <div class="hero-label reveal">Asesoría artística · Consultoría musical</div>
+  <h1 class="reveal" style="transition-delay:.1s">María<em>Gardu.</em></h1>
+  <p class="hero-sub reveal" style="transition-delay:.2s">
+    Acompaño a artistas a construir una carrera con visión, criterio y oficio. Desde dentro.
+  </p>
+  <div class="hero-meta reveal" style="transition-delay:.3s">
+    <div class="hero-loc">Extremadura</div>
+    <div class="hero-line"></div>
+  </div>
+  <div class="wave reveal" style="transition-delay:.4s" id="wave" aria-hidden="true"></div>
+  <div class="scrollhint reveal" style="transition-delay:.5s">
+    desliza
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A7A94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="s-sobre" data-label="Sobre mí">
+<div class="wrap">
+  <span class="eyebrow reveal">01 · Sobre mí</span>
+  <h2 class="reveal">Ocho años trabajando en la industria musical.</h2>
+  <p class="reveal" style="transition-delay:.07s">Soy musicóloga, especialista en marketing digital y llevo ocho años en el mundo de la música — gestionando artistas, coordinando proyectos, negociando y acompañando carreras de principio a fin. Conozco el sector porque lo he vivido, no porque lo haya estudiado desde la distancia.</p>
+  <p class="reveal" style="transition-delay:.12s">Me importa lo que haces y cómo lo cuentas. Trabajo con pocas personas a la vez, precisamente para poder estar de verdad en cada proyecto.</p>
+  <div class="stats">
+    <div class="stat-row reveal" style="transition-delay:.06s">
+      <div class="stat-n">+8</div>
+      <div class="stat-l">años en la industria musical española e internacional</div>
+    </div>
+    <div class="stat-row reveal" style="transition-delay:.11s">
+      <div class="stat-n">100%</div>
+      <div class="stat-l">dedicación a cada proyecto que acompaño</div>
+    </div>
+    <div class="stat-row reveal" style="transition-delay:.16s">
+      <div class="stat-l" style="font-size:12.5px;color:#8A7A94;">
+        Gestión artística · Marketing musical · Booking · Hospitality · Proyectos
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- LO QUE CONSIGUES -->
+<section id="s-valor" data-label="Lo que consigues">
+<div class="wrap">
+  <span class="eyebrow reveal">02 · Lo que consigues</span>
+  <h2 class="reveal">Claridad, estrategia y alguien a tu lado.</h2>
+  <div class="v-intro reveal" style="transition-delay:.07s">
+    <p class="pull">La mayoría de los artistas tienen talento de sobra. Lo que a veces falta es perspectiva, estructura y alguien que te diga la verdad.</p>
+    <p class="sub">Trabajo con un número reducido de artistas porque así puedo implicarme de verdad. No soy una agencia — soy una persona con criterio, experiencia y disponibilidad real.</p>
+  </div>
+  <div class="vlist">
+    <div class="vitem reveal" style="transition-delay:.04s">
+      <div class="vitem-num">01</div>
+      <h3>Claridad artística y de mercado</h3>
+      <p>Sabrás exactamente quién eres como artista, qué te diferencia y cómo posicionarte — con argumentos reales, no con frases bonitas.</p>
+    </div>
+    <div class="vitem reveal" style="transition-delay:.09s">
+      <div class="vitem-num">02</div>
+      <h3>Presencia digital con coherencia</h3>
+      <p>Una identidad visual y de contenido que te representa de verdad — y que convierte seguidores en fans, no solo en números.</p>
+    </div>
+    <div class="vitem reveal" style="transition-delay:.14s">
+      <div class="vitem-num">03</div>
+      <h3>Orientación con contexto real</h3>
+      <p>Te ayudo a entender cómo funciona la industria hoy — qué se valora, cómo prepararte — para que llegues con el mejor material posible.</p>
+    </div>
+    <div class="vitem reveal" style="transition-delay:.19s">
+      <div class="vitem-num">04</div>
+      <h3>Un plan, no un consejo suelto</h3>
+      <p>Una hoja de ruta real, con objetivos concretos, plazos y ajustes continuos. El resultado es tuyo — la dirección, la construimos juntos.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FILOSOFÍA -->
+<section id="s-filo" data-label="Filosofía">
+<div class="wrap">
+  <span class="eyebrow reveal">03 · Mi manera de trabajar</span>
+  <div class="pull-quote reveal">
+    <p class="pq-text">«Me importa más que avances de verdad que parecer que avanzo. Por eso trabajo con honestidad, sin atajos y sin promesas que no puedo cumplir.»</p>
+    <p class="pq-sub">Creo que la mejor colaboración parte de la confianza mutua. Te diré lo que pienso, te escucharé, y juntos encontraremos el camino que tiene más sentido para ti.</p>
+  </div>
+</div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="s-que" data-label="Servicios">
+<div class="wrap">
+  <span class="eyebrow reveal">04 · Servicios</span>
+  <h2 class="reveal">¿En qué te puedo ayudar?</h2>
+  <p class="reveal" style="font-size:12.5px;color:#8A7A94;margin-bottom:8px;transition-delay:.07s;">Toca cada bloque para ver el detalle.</p>
+  <div class="accordion reveal" style="transition-delay:.1s">
+    <div class="acc-item" data-open="false">
+      <button class="acc-btn" aria-expanded="false">
+        <span class="acc-title">Desarrollo artístico y narrativa</span>
+        <svg class="acc-plus" viewBox="0 0 24 24" fill="none" stroke="#C05040" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner"><ul>
+        <li>Construimos juntos tu estilo y tu narrativa, con una mirada que entiende el arte y el mercado.</li>
+        <li>Trabajamos tu posicionamiento, tus fortalezas y lo que te hace diferente — desde un lugar honesto.</li>
+        <li>Orientación en la selección de repertorio y material artístico con criterio real.</li>
+      </ul></div></div>
+    </div>
+    <div class="acc-item" data-open="false">
+      <button class="acc-btn" aria-expanded="false">
+        <span class="acc-title">Identidad digital y contenido</span>
+        <svg class="acc-plus" viewBox="0 0 24 24" fill="none" stroke="#C05040" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner"><ul>
+        <li>Diseñamos una identidad visual y conceptual que cuenta tu historia con coherencia.</li>
+        <li>Te acompaño en la creación de contenido, desde el concepto hasta la ejecución.</li>
+        <li>Optimizamos tus plataformas digitales con criterio, no con tendencias pasajeras.</li>
+      </ul></div></div>
+    </div>
+    <div class="acc-item" data-open="false">
+      <button class="acc-btn" aria-expanded="false">
+        <span class="acc-title">Gestión de proyectos y coordinación</span>
+        <svg class="acc-plus" viewBox="0 0 24 24" fill="none" stroke="#C05040" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner"><ul>
+        <li>Coordinación de proyectos musicales de principio a fin — riders, hospitality, logística de eventos.</li>
+        <li>Planificación estratégica con objetivos, plazos y seguimiento real del avance.</li>
+        <li>Elaboración de materiales de presentación: dossiers, one-sheets, pitches.</li>
+      </ul></div></div>
+    </div>
+    <div class="acc-item" data-open="false">
+      <button class="acc-btn" aria-expanded="false">
+        <span class="acc-title">Acompañamiento continuo</span>
+        <svg class="acc-plus" viewBox="0 0 24 24" fill="none" stroke="#C05040" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="acc-panel"><div class="acc-panel-inner"><ul>
+        <li>Sesiones periódicas — videollamada o en persona — para revisar avances y ajustar el rumbo.</li>
+        <li>Comunicación abierta y directa: te digo lo que pienso, no lo que quieres oír.</li>
+        <li>Disponibilidad real entre sesiones para resolver dudas y decidir sobre la marcha.</li>
+      </ul></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CÓMO TRABAJO -->
+<section id="s-proceso" data-label="Cómo trabajo">
+<div class="wrap">
+  <span class="eyebrow reveal">05 · Cómo trabajo</span>
+  <h2 class="reveal">Simple, claro y sin sorpresas.</h2>
+  <div class="process">
+    <div class="pstep reveal" style="transition-delay:.04s">
+      <div class="pstep-num">01</div>
+      <div class="pstep-body">
+        <div class="t">Nos conocemos</div>
+        <p>Una llamada sin compromiso donde me cuentas dónde estás y qué necesitas. Vemos si tiene sentido colaborar.</p>
+      </div>
+    </div>
+    <div class="pstep reveal" style="transition-delay:.1s">
+      <div class="pstep-num">02</div>
+      <div class="pstep-body">
+        <div class="t">Diseñamos el plan</div>
+        <p>Definimos qué queremos conseguir, en qué plazos y con qué recursos. Nada de plantillas — cada artista es distinto.</p>
+      </div>
+    </div>
+    <div class="pstep reveal" style="transition-delay:.16s">
+      <div class="pstep-num">03</div>
+      <div class="pstep-body">
+        <div class="t">Avanzamos juntos</div>
+        <p>Ejecutamos, revisamos y ajustamos. Con seguimiento real, comunicación constante y la flexibilidad que necesita cualquier carrera artística.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- INVERSIÓN -->
+<section id="s-tarifa" data-label="Inversión">
+<div class="wrap">
+  <span class="eyebrow reveal">06 · Inversión</span>
+  <h2 class="reveal">Una propuesta pensada para ti.</h2>
+  <div class="tarifa-body reveal" style="transition-delay:.07s">
+    <p>Cada proyecto es diferente, así que las condiciones también lo son. Los honorarios se ajustan al alcance, la duración y las necesidades reales de cada artista — siempre de forma transparente y acordada desde el principio.</p>
+    <p style="color:#8A7A94;font-size:13.5px;">Cuéntame qué necesitas y hablamos sin compromiso.</p>
+  </div>
+</div>
+</section>
+
+<!-- CONTACTO -->
+<section id="s-contacto" data-label="Hablemos">
+<div class="wrap">
+  <span class="eyebrow reveal">07 · Hablemos</span>
+  <h2 class="reveal">¿Empezamos con una llamada?</h2>
+  <p class="reveal" style="transition-delay:.06s;">Cuéntame en qué punto estás. Sin compromiso, sin formularios. Solo una conversación.</p>
+  <ul class="clist reveal" style="transition-delay:.1s;">
+    <li>
+      <a class="crow" href="mailto:mariagardunochaves@gmail.com">
+        <span class="cic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C05040" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span><span class="clabel">Email</span><span class="cval">mariagardunochaves@gmail.com</span></span>
+      </a>
+    </li>
+    <li>
+      <a class="crow" href="tel:+34600025381">
+        <span class="cic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C05040" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.99.36 1.96.68 2.89a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.19-1.27a2 2 0 0 1 2.11-.45c.93.32 1.9.55 2.89.68A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span><span class="clabel">Teléfono</span><span class="cval">(+34) 600 025 381</span></span>
+      </a>
+    </li>
+    <li>
+      <div class="crow">
+        <span class="cic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C05040" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 0 1 8 0v8"/></svg></span>
+        <span><span class="clabel">LinkedIn</span><span class="cval">María Garduño Chaves</span></span>
+      </div>
+    </li>
+    <li>
+      <div class="crow">
+        <span class="cic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C05040" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span><span class="clabel">Ubicación</span><span class="cval">Extremadura</span></span>
+      </div>
+    </li>
+  </ul>
+  <footer>
+    <div class="fname">María Gardu</div>
+    <div class="ftag">Asesoría artística · Consultoría musical</div>
+  </footer>
+</div>
+</section>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js-ready');
+
+  // Wave bars
+  var wave = document.getElementById('wave');
+  for (var i = 0; i < 28; i++) {
+    var b = document.createElement('div');
+    b.className = 'wave-bar';
+    b.style.animationDuration = (1.0 + Math.random() * 1.5).toFixed(2) + 's';
+    b.style.animationDelay    = (Math.random() * 1.6).toFixed(2) + 's';
+    wave.appendChild(b);
+  }
+
+  // Scroll progress + topbar
+  var pf = document.getElementById('pf');
+  var tb = document.getElementById('topbar');
+  var ts = document.getElementById('tsec');
+  function onScroll() {
+    var h = document.documentElement;
+    var pct = h.scrollHeight === h.clientHeight ? 0
+            : h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+    pf.style.width = pct + '%';
+    tb.classList.toggle('show', h.scrollTop > window.innerHeight * .6);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Section label in topbar
+  if ('IntersectionObserver' in window) {
+    var lo = new IntersectionObserver(function(ents) {
+      ents.forEach(function(e) {
+        if (e.isIntersecting) ts.textContent = e.target.getAttribute('data-label');
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('section[data-label]').forEach(function(s) { lo.observe(s); });
+  }
+
+  // Reveal on scroll
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function(ents) {
+      ents.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    reveals.forEach(function(el) { ro.observe(el); });
+  } else {
+    reveals.forEach(function(el) { el.classList.add('in'); });
+  }
+
+  // Accordion
+  document.querySelectorAll('.acc-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = btn.closest('.acc-item');
+      var open = item.getAttribute('data-open') === 'true';
+      item.setAttribute('data-open', open ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+})();
+</script>
+</body>
+</html>
